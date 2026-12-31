@@ -292,7 +292,7 @@ class AppPrefs(private val sharedPreferences: SharedPreferences) {
 
         val popupOnKeyPress = switch(R.string.popup_on_key_press, "popup_on_key_press", true)
         /** 中文键盘字母大小写: a Chinese input method's letter keys' faces ([LetterCaseChoice]); English's follow Shift whatever it is. */
-        val letterCase = enumList(R.string.letter_case, "letter_case", LetterCaseChoice.Shift)
+        val letterCase = enumList(R.string.letter_case, "letter_case", LetterCaseChoice.Upper)
 
         init {
             section(R.string.section_long_press_swipe)

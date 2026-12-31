@@ -223,6 +223,8 @@ impl Default for ToolbarConfig {
         let items = |shown, all: &[Button]| all.iter().map(|&button| Item { button, shown }).collect::<Vec<_>>();
         let hidden = [
             QuickPhrase,
+            Handwriting,
+            Voice,
             TradSimp,
             FullWidth,
             Punctuation,
@@ -242,8 +244,8 @@ impl Default for ToolbarConfig {
             VoiceBoard,
         ];
         Self {
-            toolbar: [items(true, &[Undo, Redo, CursorMove, Clipboard, Globe]), items(false, &hidden)].concat(),
-            pinned: items(true, &[Emoji, Handwriting, Voice, Hide]),
+            toolbar: [items(true, &[Undo, Redo, CursorMove, Globe]), items(false, &hidden)].concat(),
+            pinned: items(true, &[Emoji, Clipboard, Hide]),
             left: vec![],
             in_panel: vec![],
             away: vec![],

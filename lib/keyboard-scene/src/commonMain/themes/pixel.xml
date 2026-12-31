@@ -7,58 +7,60 @@
 -->
 <theme xmlns="https://youmo-ime/theme/4" name="pixel" variants="light dark" version="4.0">
   <colors>
-    <color name="background" value="#eeeeee"/>
-    <color name="bar" value="#eeeeee"/>
-    <color name="keyboard" value="#fafafa"/>
+    <color name="background" value="#eaecef"/>
+    <color name="bar" value="#eaecef"/>
+    <color name="keyboard" value="#eaecef"/>
     <color name="key" value="#ffffff"/>
-    <color name="keyText" value="#212121"/>
-    <color name="candidateText" value="#212121"/>
-    <color name="candidateLabel" value="#212121"/>
-    <color name="candidateComment" value="#6e6e6e"/>
-    <color name="altKey" value="#e1e1e1"/>
-    <color name="altKeyText" value="#6e6e6e"/>
-    <color name="accentKey" value="#4285f4"/>
+    <color name="keyText" value="#191919"/>
+    <color name="candidateText" value="#191919"/>
+    <color name="candidateLabel" value="#191919"/>
+    <color name="candidateComment" value="#6e7378"/>
+    <color name="altKey" value="#cfd3d8"/>
+    <color name="altKeyText" value="#4b5056"/>
+    <color name="accentKey" value="#07c160"/>
     <color name="accentKeyText" value="#ffffff"/>
     <color name="keyPressHighlight" value="#1f000000"/>
-    <color name="keyShadow" value="#c2c2c2"/>
-    <color name="popupBackground" value="#eeeeee"/>
-    <color name="popupText" value="#212121"/>
-    <color name="spaceBar" value="#dbdbdb"/>
-    <color name="divider" value="#1f000000"/>
+    <color name="keyShadow" value="#c8ccd0"/>
+    <color name="popupBackground" value="#ffffff"/>
+    <color name="popupText" value="#191919"/>
+    <color name="spaceBar" value="#ffffff"/>
+    <color name="divider" value="#1a000000"/>
     <color name="clipboardEntry" value="#ffffff"/>
-    <color name="genericActiveBackground" value="#5e97f6"/>
+    <color name="genericActiveBackground" value="#07c160"/>
     <color name="genericActiveForeground" value="#ffffff"/>
     <color name="keyBorder" value="@keyShadow"/>
-    <color name="keyHint" value="@altKeyText"/>
-    <color name="toolbarIcon" value="@altKeyText"/>
+    <color name="keyHint" value="#7f848a"/>
+    <color name="toolbarIcon" value="#4b5056"/>
   </colors>
   <colors variant="dark">
-    <color name="background" value="#2d2d2d"/>
-    <color name="bar" value="#373737"/>
-    <color name="keyboard" value="#2d2d2d"/>
-    <color name="key" value="#464646"/>
-    <color name="keyText" value="#fafafa"/>
-    <color name="candidateText" value="#fafafa"/>
-    <color name="candidateLabel" value="#fafafa"/>
-    <color name="candidateComment" value="#acacac"/>
-    <color name="altKey" value="#373737"/>
-    <color name="altKeyText" value="#acacac"/>
-    <color name="accentKey" value="#5e97f6"/>
+    <color name="background" value="#191919"/>
+    <color name="bar" value="#191919"/>
+    <color name="keyboard" value="#191919"/>
+    <color name="key" value="#2c2c2c"/>
+    <color name="keyText" value="#e6e6e6"/>
+    <color name="candidateText" value="#e6e6e6"/>
+    <color name="candidateLabel" value="#e6e6e6"/>
+    <color name="candidateComment" value="#9e9e9e"/>
+    <color name="altKey" value="#242424"/>
+    <color name="altKeyText" value="#b0b0b0"/>
+    <color name="accentKey" value="#07c160"/>
     <color name="keyPressHighlight" value="#33ffffff"/>
-    <color name="keyShadow" value="#252525"/>
-    <color name="popupBackground" value="#373737"/>
-    <color name="popupText" value="#fafafa"/>
-    <color name="spaceBar" value="#4a4a4a"/>
+    <color name="keyShadow" value="#121212"/>
+    <color name="popupBackground" value="#333333"/>
+    <color name="popupText" value="#e6e6e6"/>
+    <color name="spaceBar" value="#2c2c2c"/>
     <color name="divider" value="#1fffffff"/>
-    <color name="clipboardEntry" value="#464646"/>
-    <color name="genericActiveForeground" value="#fafafa"/>
+    <color name="clipboardEntry" value="#2c2c2c"/>
+    <color name="genericActiveForeground" value="#ffffff"/>
+    <color name="keyHint" value="#8c8c8c"/>
+    <color name="toolbarIcon" value="#b0b0b0"/>
   </colors>
   <style select="keyboard" fill="@background"/>
   <style select="@flat keyboard" fill="@keyboard"/>
   <style select="bar" fill="transparent"/>
   <style select="panel" fill="transparent"/>
   <style select="@flat panel" fill="@bar"/>
-  <style select="key" fill="@key" radius="4dp" border="none" shadow="0 1dp 0 @keyShadow" inset="7dp 3dp" color="@keyText" font="system" weight="400" scale="100%" icon-color="@keyText" press="tint"/>
+  <style select="key" fill="@key" radius="6dp" border="none" shadow="0 1dp 0 @keyShadow" inset="6dp 3dp" color="@keyText" font="system" weight="400" scale="100%" icon-color="@keyText" press="tint"/>
   <style select="@landscape key" inset="4dp 3dp"/>
   <style select="@compact key" inset="3dp 3dp"/>
   <style select="@compact @landscape key" inset="2dp 3dp"/>
@@ -73,13 +75,13 @@
   <style select="key badge" icon-color="@altKeyText"/>
   <style select="*/reading:on" color="@accentKey" icon-color="@accentKey"/>
   <style select="@flat key" fill="transparent" radius="0" shadow="none"/>
-  <style select="@flat key.space" fill="@spaceBar" shape="bar" radius="3dp"/>
+  <style select="@flat key.space" fill="@spaceBar" shape="bar" radius="4dp"/>
   <style select="@flat key.enter" fill="@accentKey" shape="circle"/>
-  <style select="preview, popup" fill="@popupBackground" radius="4dp" shadow="0 2dp 2dp #33000000" color="@popupText"/>
+  <style select="preview, popup" fill="@popupBackground" radius="6dp" shadow="0 2dp 4dp #33000000" color="@popupText"/>
   <style select="popup:selected" fill="@genericActiveBackground" color="@genericActiveForeground"/>
   <style select="menu" fill="@popupBackground" radius="50%" color="@popupText" icon-color="@popupText"/>
   <style select="menu:selected" fill="@accentKey" color="@accentKeyText" icon-color="@accentKeyText"/>
   <style select="picker:selected categories" fill="@accentKey" color="@accentKeyText"/>
-  <style select="@floating keyboard" radius="7dp"/>
+  <style select="@floating keyboard" radius="8dp"/>
   <style select="@compact @landscape @floating keyboard" radius="6dp"/>
 </theme>

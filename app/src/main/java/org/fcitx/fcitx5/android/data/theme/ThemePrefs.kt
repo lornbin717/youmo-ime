@@ -331,14 +331,14 @@ class ThemePrefs(sharedPreferences: SharedPreferences) :
     val lightModeTheme = themePreference(
         R.string.light_mode_theme,
         "light_mode_theme",
-        ThemeManager.builtin(if (BuildConfig.DEBUG) "material#light" else "pixel#light"),
+        ThemeManager.builtin("pixel#light"),
         enableUiOn = SettingConditions.enabled(::ownValue, "light_mode_theme"),
     )
 
     val darkModeTheme = themePreference(
         R.string.dark_mode_theme,
         "dark_mode_theme",
-        ThemeManager.builtin(if (BuildConfig.DEBUG) "material#dark" else "pixel#dark"),
+        ThemeManager.builtin("pixel#dark"),
         enableUiOn = SettingConditions.enabled(::ownValue, "dark_mode_theme"),
     )
 

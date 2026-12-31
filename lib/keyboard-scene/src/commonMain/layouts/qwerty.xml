@@ -63,22 +63,19 @@
          sound="delete" send="sym:BackSpace" repeat="true" swipe-axis="both" shortcut="backspace"/>
   </row>
   <row>
-    <key id="symbols" role="symbols" kind="function" width="1.2" label="符" text-size="16" text-style="bold"
-         send="layout:Symbol" shortcut="symbols"/>
-    <key id="numbers" role="numbers" kind="function" width="1.2" label="123" text-size="16" text-style="bold"
+    <key id="numbers" role="numbers" kind="function" width="1.5" label="123" text-size="16" text-style="bold"
          send="layout:Number" shortcut="numbers"/>
     <!-- 地址框（AddressKeys.URL/EMAIL）里 , . 让给 / @ . .com（BaseKeyboard.kt:135-142） -->
-    <key id="comma" role="comma" kind="function" label="{comma}" send="," shortcut="comma" when="!field=url|email"/>
+    <key id="comma" role="comma" kind="letter" width="1.0" label="{comma}" send="," shortcut="comma" when="!field=url|email"/>
     <key id="slash" role="slash" kind="function" label="/" send="commit:/" mark="false" when="field=url">
       <popup from="none"/>
     </key>
     <key id="at" role="at" kind="function" label="@" send="commit:@" mark="false" when="field=email">
       <popup from="none"/>
     </key>
-    <!-- 占满剩下的宽：🌐 隐藏、地址键替换时空格自动变宽 -->
+    <!-- 占满剩下的宽：中/英键隐藏、地址键替换时空格自动变宽 -->
     <key id="space" role="space" kind="space" face="special" width="fill" label="{ime-name}" text-size="13"
          badge="{hold-badge}" sound="space" send="sym:space" swipe-axis="both" shortcut="space"/>
-    <key id="period" role="period" kind="function" label="{period}" send="." shortcut="period" when="!field=url|email"/>
     <!-- 原样上屏：经引擎 . 会变成 。 -->
     <key id="dot" role="dot" kind="function" label="." send="commit:." mark="false" when="field=url|email">
       <popup from="none"/>
@@ -89,18 +86,18 @@
         <item text=".com"/><item text=".cn"/><item text=".net"/><item text=".org"/>
       </popup>
     </key>
-    <!-- 字母键的底、功能键的字色（Variant.AltForeground） -->
-    <key id="lang" role="lang" kind="letter" class="alt-text" icon="language" a11y="a11y_key_switch_language" shortcut="lang"
-         send="lang" when="lang-key"/>
+    <!-- 微信同款独立 [中/英] 状态指示键（单击秒切中英，长按弹输入法列表） -->
+    <key id="lang" role="lang" kind="letter" width="1.15" label="{lang-label}" text-size="15" text-style="bold"
+         a11y="a11y_key_switch_language" shortcut="lang" send="lang" when="lang-key"/>
     <!-- 码表输入中 确定 替 ⏎（TextKeyboard.kt:309-313）；两者共用快捷键名 return -->
-    <key id="enter" role="enter" kind="enter" face="special" width="1.5" icon="{return-icon}" a11y="{return}"
+    <key id="enter" role="enter" kind="enter" face="special" width="1.75" icon="{return-icon}" a11y="{return}"
          sound="return" send="sym:Return" shortcut="return" when="!composing, !table">
       <menu>
         <item label="Newline" icon="enter" do="newline"/>
         <item label="Emoji" icon="emoji" do="picker:"/>
       </menu>
     </key>
-    <key id="confirm" role="confirm" kind="enter" face="keep" width="1.5" label="{confirm}" text-size="16" text-style="bold"
+    <key id="confirm" role="confirm" kind="enter" face="keep" width="1.75" label="{confirm}" text-size="16" text-style="bold"
          sound="return" send="sym:Return" shortcut="return" when="composing table">
       <menu>
         <item label="Newline" icon="enter" do="newline"/>
