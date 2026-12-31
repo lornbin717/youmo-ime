@@ -642,10 +642,10 @@ class AppPrefs(private val sharedPreferences: SharedPreferences) {
         // the numbers above, which 跟随主题 puts back to their defaults. The default, for 0.6.0's own;
         // an upgrade's are ThemePrefs.migrateSizeFollow's (a size set kept, not following)
         val keyboardHeightFollowTheme = hidden {
-            switch(R.string.follow_theme, "keyboard_height_follow_theme", true)
+            switch(R.string.follow_theme, "keyboard_height_follow_theme", false)
         }
         val keyboardSidePaddingFollowTheme = hidden {
-            switch(R.string.follow_theme, "keyboard_side_padding_follow_theme", true)
+            switch(R.string.follow_theme, "keyboard_side_padding_follow_theme", false)
         }
         val keyboardBottomPaddingFollowTheme = hidden {
             switch(R.string.follow_theme, "keyboard_bottom_padding_follow_theme", true)

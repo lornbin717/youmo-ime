@@ -75,6 +75,26 @@ class ThemePrefs(sharedPreferences: SharedPreferences) :
             ),
             follow = keyboard.keyboardSidePaddingFollowTheme,
         )
+        ManagedPreferenceUi.SeekBarInt(
+            R.string.keyboard_height_fine,
+            keyboard.keyboardHeightPercent.key,
+            keyboard.keyboardHeightPercent.defaultValue,
+            18,
+            44,
+            "%",
+            1,
+            preview = { keyboard.keyboardHeightFollowTheme.setValue(false) },
+        ).registerUi()
+        ManagedPreferenceUi.SeekBarInt(
+            R.string.keyboard_side_padding_fine,
+            keyboard.keyboardSidePadding.key,
+            keyboard.keyboardSidePadding.defaultValue,
+            0,
+            48,
+            "dp",
+            1,
+            preview = { keyboard.keyboardSidePaddingFollowTheme.setValue(false) },
+        ).registerUi()
         ManagedPreferenceUi.BottomPadding(
             R.string.keyboard_bottom_padding, BOTTOM_PADDING_LIST, sharedPreferences,
             defaults(

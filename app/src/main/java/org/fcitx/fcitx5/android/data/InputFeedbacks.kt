@@ -5,6 +5,7 @@
 package org.fcitx.fcitx5.android.data
 
 import android.media.AudioManager
+import android.os.Build
 import android.os.Trace
 import android.os.VibrationEffect
 import android.provider.Settings
@@ -56,6 +57,12 @@ object InputFeedbacks {
 
     private val hasAmplitudeControl = vibrator.hasAmplitudeControl()
 
+    // S25U X-axis linear motor: crisp mechanical primitives without buzz tail
+    private val supportsLowTick = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+        vibrator.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_LOW_TICK)
+    private val supportsClick = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+        vibrator.areAllPrimitivesSupported(VibrationEffect.Composition.PRIMITIVE_CLICK)
+
     fun hapticFeedback(view: View, longPress: Boolean = false) {
         when (hapticOnKeyPress) {
             InputFeedbackMode.Enabled -> {}
@@ -73,6 +80,22 @@ object InputFeedbacks {
             duration = buttonPressVibrationMilliseconds.toLong()
             amplitude = buttonPressVibrationAmplitude
             hfc = HapticFeedbackConstants.KEYBOARD_TAP
+        }
+
+        // Prefer hardware composition primitives when duration is at default (0 ms) for ultra-crisp S25U feel
+        if (duration == 0L && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val primitive = when {
+                longPress && supportsClick -> VibrationEffect.Composition.PRIMITIVE_CLICK
+                !longPress && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && supportsLowTick -> VibrationEffect.Composition.PRIMITIVE_LOW_TICK
+                supportsClick -> VibrationEffect.Composition.PRIMITIVE_CLICK
+                else -> null
+            }
+            if (primitive != null) {
+                val scale = if (amplitude > 0) (amplitude / 255f).coerceIn(0.2f, 1f)
+                else if (longPress) 0.85f else 0.55f
+                vibrator.vibrate(VibrationEffect.startComposition().addPrimitive(primitive, scale).compose())
+                return
+            }
         }
 
         // there is `VibrationEffect.DEFAULT_AMPLITUDE` but no default duration;

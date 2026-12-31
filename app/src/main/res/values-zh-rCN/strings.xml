@@ -3,6 +3,8 @@
     <string name="app_name_release">中文拼音输入法</string>
     <string name="app_name_debug">中文拼音输入法 (调试)</string>
     <string name="app_name_bench">中文拼音输入法 (测速)</string>
+    <string name="keyboard_height_fine">精细高度调节（竖屏）</string>
+    <string name="keyboard_side_padding_fine">精细左右边距 / 宽度（竖屏）</string>
     <string name="input_methods">输入法</string>
     <string name="advanced">高级</string>
     <string name="_not_available_">（不可用）</string>
