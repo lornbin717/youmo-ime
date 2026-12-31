@@ -350,7 +350,7 @@ pub mod text {
     /// The letters given, over what 双拼's scheme has on them; `{sp-hint:x}` is that alone.
     pub const SP_KEYS: &str = "sp-keys";
     pub const PUNCT: &str = "punct";
-    pub const PLAIN: [&str; 7] = ["ime-name", "return", "confirm", "table-extra", "comma", "period", "back"];
+    pub const PLAIN: [&str; 8] = ["ime-name", "return", "confirm", "table-extra", "comma", "period", "back", "lang-label"];
     pub const ICONS: [&str; 4] = ["shift-icon", "return-icon", "hold-badge", "lock-icon"];
 }
 
