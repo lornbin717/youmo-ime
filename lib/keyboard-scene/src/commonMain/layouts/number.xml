@@ -11,35 +11,50 @@
   上下滑和角标同各键盘的同名键；空格长按 space-long-press、符长按 quickphrase，按键名由 KeyDefaults.FUNCTION_ACTIONS 给，布局不写。
 -->
 <keyboard xmlns="https://youmo-ime/layout/1" id="number" name="数字" family="number" columns="100" preview="off" popups="off">
-  <defaults kind="letter" width="22"/>
+  <defaults kind="letter" width="10"/>
   <row>
-    <slot id="side" kind="scroll" list="number" width="16" rows="3" look="function" face="keep"/>
-    <key id="1" width="fill" label="1" text-size="30" send="sym:KP_1" shortcut="num/1"/>
-    <key id="2" width="fill" label="2" text-size="30" send="sym:KP_2" shortcut="num/2"/>
-    <key id="3" width="fill" label="3" text-size="30" send="sym:KP_3" shortcut="num/3"/>
-    <key id="backspace" role="backspace" kind="function" width="18" icon="backspace" a11y="a11y_key_backspace"
+    <key id="1" label="1" text-size="22" send="sym:KP_1" shortcut="num/1"/>
+    <key id="2" label="2" text-size="22" send="sym:KP_2" shortcut="num/2"/>
+    <key id="3" label="3" text-size="22" send="sym:KP_3" shortcut="num/3"/>
+    <key id="4" label="4" text-size="22" send="sym:KP_4" shortcut="num/4"/>
+    <key id="5" label="5" text-size="22" send="sym:KP_5" shortcut="num/5"/>
+    <key id="6" label="6" text-size="22" send="sym:KP_6" shortcut="num/6"/>
+    <key id="7" label="7" text-size="22" send="sym:KP_7" shortcut="num/7"/>
+    <key id="8" label="8" text-size="22" send="sym:KP_8" shortcut="num/8"/>
+    <key id="9" label="9" text-size="22" send="sym:KP_9" shortcut="num/9"/>
+    <key id="0" label="0" text-size="22" send="sym:KP_0" shortcut="num/0"/>
+  </row>
+  <row>
+    <key id="-" label="-" text-size="20" send="commit:-"/>
+    <key id="/" label="/" text-size="20" send="commit:/"/>
+    <key id=":" label=":" text-size="20" send="commit::"/>
+    <key id="~" label="~" text-size="20" send="commit:~"/>
+    <key id="(" label="(" text-size="20" send="commit:("/>
+    <key id=")" label=")" text-size="20" send="commit:)"/>
+    <key id="ellipsis" label="…" text-size="20" send="commit:…"/>
+    <key id="@" label="@" text-size="20" send="commit:@"/>
+    <key id="lquote" label="“" text-size="20" send="commit:“"/>
+    <key id="rquote" label="”" text-size="20" send="commit:”"/>
+  </row>
+  <row>
+    <key id="symbols" role="symbols" kind="function" width="15" label="符号" text-size="16" text-style="bold" send="layout:Symbol"
+         shortcut="symbols"/>
+    <key id="cperiod" label="。" text-size="22" width="11.67" send="commit:。"/>
+    <key id="ccomma" label="，" text-size="22" width="11.67" send="commit:，"/>
+    <key id="cdun" label="、" text-size="22" width="11.67" send="commit:、"/>
+    <key id="qmark" label="?" text-size="20" width="11.66" send="commit:?"/>
+    <key id="excl" label="!" text-size="20" width="11.66" send="commit:!"/>
+    <key id="." label="." text-size="22" width="11.67" send="sym:KP_Decimal"/>
+    <key id="backspace" role="backspace" kind="function" width="15" icon="backspace" a11y="a11y_key_backspace"
          sound="delete" send="sym:BackSpace" repeat="true" swipe-axis="both" shortcut="backspace"/>
   </row>
   <row>
-    <key id="4" width="fill" label="4" text-size="30" send="sym:KP_4" shortcut="num/4"/>
-    <key id="5" width="fill" label="5" text-size="30" send="sym:KP_5" shortcut="num/5"/>
-    <key id="6" width="fill" label="6" text-size="30" send="sym:KP_6" shortcut="num/6"/>
-    <key id="space" role="space" kind="function" width="18" icon="space" a11y="a11y_key_space" sound="space" send="sym:space"
-         swipe-axis="both" shortcut="space"/>
-  </row>
-  <row>
-    <key id="7" width="fill" label="7" text-size="30" send="sym:KP_7" shortcut="num/7"/>
-    <key id="8" width="fill" label="8" text-size="30" send="sym:KP_8" shortcut="num/8"/>
-    <key id="9" width="fill" label="9" text-size="30" send="sym:KP_9" shortcut="num/9"/>
-    <key id="=" kind="letter" class="alt-text" width="18" label="=" text-size="23" send="sym:KP_Equal"/>
-  </row>
-  <row>
-    <key id="symbols" role="symbols" kind="function" width="16" label="符" text-size="16" text-style="bold" send="layout:Symbol"
-         shortcut="symbols"/>
-    <key id="back" role="back" kind="function" width="22" label="{back}" text-size="16" text-style="bold" send="layout:Text"
+    <key id="back" role="back" kind="enter" face="special" width="15" label="{back}" text-size="16" text-style="bold" send="layout:Text"
          long-press="panel-lock"/>
-    <key id="0" width="22" label="0" text-size="30" send="sym:KP_0" shortcut="num/0"/>
-    <key id="." kind="function" width="22" label="." text-size="23" send="sym:KP_Decimal"/>
+    <key id="emoji" kind="function" width="12" icon="emoji" a11y="emoji" send="picker:"/>
+    <key id="space" role="space" kind="space" face="special" width="fill" icon="space" a11y="a11y_key_space" sound="space" send="sym:space"
+         swipe-axis="both" shortcut="space"/>
+    <key id="=" kind="letter" class="alt-text" width="11" label="=" text-size="20" send="sym:KP_Equal"/>
     <key id="enter" role="enter" kind="enter" face="special" width="18" icon="{return-icon}" a11y="{return}"
          sound="return" send="sym:Return" shortcut="return">
       <menu>

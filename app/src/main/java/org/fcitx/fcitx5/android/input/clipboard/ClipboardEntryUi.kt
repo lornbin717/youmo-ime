@@ -28,11 +28,13 @@ import splitties.views.setPaddingDp
 
 class ClipboardEntryUi(override val ctx: Context, private val theme: Theme, look: PanelLooks.Clipboard, radius: Float) : Ui {
 
+    private val cardRadius = maxOf(radius, ctx.dp(12).toFloat())
+
     val textView = textView {
         minLines = 1
         maxLines = 4
-        textSize = 14f
-        setPaddingDp(8, 4, 8, 4)
+        textSize = 15f
+        setPaddingDp(12, 8, 12, 8)
         ellipsize = TextUtils.TruncateAt.END
         setTextColor(look.color.value)
     }
@@ -45,16 +47,16 @@ class ClipboardEntryUi(override val ctx: Context, private val theme: Theme, look
 
     override val root = CustomGestureView(ctx).apply {
         isClickable = true
-        minimumHeight = dp(30)
+        minimumHeight = dp(38)
         foreground = RippleDrawable(
             ColorStateList.valueOf(theme.keyPressHighlightColor), null,
             GradientDrawable().apply {
-                cornerRadius = radius
+                cornerRadius = cardRadius
                 setColor(Color.WHITE)
             }
         )
         background = GradientDrawable().apply {
-            cornerRadius = radius
+            cornerRadius = cardRadius
             setColor(look.fill.value)
         }
         add(layout, lParams(matchParent, matchParent))

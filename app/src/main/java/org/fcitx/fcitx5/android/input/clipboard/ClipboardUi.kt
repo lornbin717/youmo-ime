@@ -7,6 +7,8 @@ package org.fcitx.fcitx5.android.input.clipboard
 import android.content.Context
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.InsetDrawable
 import android.text.Layout
 import android.text.TextUtils
 import android.view.Gravity
@@ -251,9 +253,19 @@ class ClipboardUi(override val ctx: Context, private val theme: Theme, filterAct
 
     fun select(page: ClipboardPage) {
         for ((tab, active) in listOf(recentTab to (page == ClipboardPage.Recent), favoritesTab to (page == ClipboardPage.Favorites))) {
-            (tab as TextView).setTextColor((if (active) look.selected else look.categories).color.value)
+            (tab as TextView).setTextColor(if (active) theme.keyTextColor else look.categories.color.value)
             tab.isSelected = active
-            tab.background = look.selected.fill?.takeIf { active }?.let { ColorDrawable(it.value) } ?: plain.constantState?.newDrawable()?.mutate()
+            tab.background = if (active) {
+                InsetDrawable(
+                    GradientDrawable().apply {
+                        cornerRadius = ctx.dp(16).toFloat()
+                        setColor(theme.keyBackgroundColor)
+                    },
+                    ctx.dp(2), ctx.dp(6), ctx.dp(2), ctx.dp(6)
+                )
+            } else {
+                plain.constantState?.newDrawable()?.mutate()
+            }
         }
     }
 
