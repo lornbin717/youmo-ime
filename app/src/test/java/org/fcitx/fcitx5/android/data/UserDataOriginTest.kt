@@ -47,4 +47,12 @@ class UserDataOriginTest {
     fun anIdOutsideTheRootHasNoLegacy() {
         assertNull(UserDataOrigin.of("org.fcitx.fcitx5.android", "com.example.other", root))
     }
+
+    @Test
+    fun dataFromUpstreamYoumoIsImportedIntoCustomPackage() {
+        assertEquals(
+            UserDataOrigin.Legacy("io.github.sraw.youmo_preferences.xml", "com.lornbin717.zwkeyboard_preferences.xml"),
+            UserDataOrigin.of("io.github.sraw.youmo", "com.lornbin717.zwkeyboard", "com.lornbin717.zwkeyboard")
+        )
+    }
 }

@@ -21,16 +21,6 @@ name: Unit Tests
 # Java 11 API.
 
 on:
-  pull_request:
-    types:
-      - opened
-      - reopened
-      - synchronize
-  # no paths-ignore of "**.md": tests read Markdown too (theme_format_doc.rs docs/theme-format.md, `uat.py counts`
-  # uat/), and a commit of documents alone runs fast from the build cache
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:

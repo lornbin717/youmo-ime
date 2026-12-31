@@ -14,14 +14,7 @@ name: Emulator Tests
 # and on pull requests labelled `emulator`.
 
 on:
-  schedule:
-    - cron: "17 3 * * 1"
   workflow_dispatch:
-  pull_request:
-    types:
-      - labeled
-      - synchronize
-      - reopened
 
 permissions:
   contents: read

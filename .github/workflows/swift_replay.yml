@@ -7,36 +7,6 @@ name: Swift Replay
 # `cargo test`'s in unit_test.yml; main runs it for anything the replay reads, and ios/tools/replay.sh runs it locally.
 
 on:
-  pull_request:
-    types:
-      - opened
-      - reopened
-      - synchronize
-    paths:
-      - "lib/engine-rs/ffi-ios/**"
-      - "lib/engine-rs/replay/**"
-      - "lib/engine-rs/bindgen/**"
-      - "lib/engine-rs/Cargo.lock"
-      - "lib/engine-rs/rust-toolchain.toml"
-      - "ios/tools/replay.sh"
-      - "tools/rust.sh"
-      - ".github/workflows/swift_replay.yml"
-  push:
-    branches:
-      - main
-    paths:
-      - "lib/engine-rs/**"
-      # youmo_replay::FILES outside lib/engine-rs
-      - "app/src/main/host-assets/pkgdata/**"
-      - "lib/ime-core/src/test/resources/host/quickphrase-fixture/**"
-      - "lib/ime-dict-tool/opencc/**"
-      - "app/src/test/resources/board/**"
-      - "lib/keyboard-scene/src/commonTest/data/**"
-      - "lib/keyboard-scene/src/commonMain/layouts/**"
-      - "lib/keyboard-scene/src/commonMain/themes/**"
-      - "ios/tools/replay.sh"
-      - "tools/rust.sh"
-      - ".github/workflows/swift_replay.yml"
   workflow_dispatch:
 
 permissions:

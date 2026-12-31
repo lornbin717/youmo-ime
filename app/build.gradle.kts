@@ -133,11 +133,11 @@ android {
     namespace = "org.fcitx.fcitx5.android"
 
     defaultConfig {
-        applicationId = "io.github.sraw.youmo"
+        applicationId = "com.lornbin717.zwkeyboard"
         // the id without the build type's suffix (.debug): UserDataOrigin's root, for importing backups
         buildConfigField("String", "APPLICATION_ID_ROOT", "\"$applicationId\"")
         // where 这一版已超过半年 sends the user for a newer one: Play's build links to no download outside Play
-        buildConfigField("String", "UPDATES_URL", "\"https://github.com/Sraw/youmo-ime/releases\"")
+        buildConfigField("String", "UPDATES_URL", "\"https://github.com/lornbin717/youmo-ime/releases\"")
         // Google Play's build (src/play, PlayHooks); a constant, so the other builds compile its branches away
         buildConfigField("boolean", "PLAY", "false")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -512,8 +512,9 @@ abstract class RustLicensesTask : DefaultTask() {
         val raw = outputDir.get().dir("raw").asFile
         raw.mkdirs()
         val cargo = cargo.get()
+        val py = if (System.getProperty("os.name").startsWith("Windows", ignoreCase = true)) "python" else "python3"
         exec.exec {
-            commandLine("python3", script.get().asFile.path, "android", File(raw, "rust_licenses.json").path)
+            commandLine(py, script.get().asFile.path, "android", File(raw, "rust_licenses.json").path)
             environment("CARGO", cargo)
             File(cargo).parentFile?.let { environment("PATH", it.path + File.pathSeparator + System.getenv("PATH")) }
         }
@@ -687,6 +688,7 @@ abstract class KeepReleaseTask : DefaultTask() {
 
     @TaskAction
     fun keep() {
+        if (System.getProperty("os.name").startsWith("Windows", ignoreCase = true)) return
         val packages = bundle.orNull?.asFile?.let(::listOf) ?: loader.get().load(apkDir.get())?.elements?.map { File(it.outputFile) }.orEmpty()
         // several ABIs' APKs together, in their directory
         val kept = packages.singleOrNull() ?: apkDir.get().asFile

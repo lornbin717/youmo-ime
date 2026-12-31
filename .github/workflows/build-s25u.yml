@@ -1,0 +1,92 @@
+name: Build S25U APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-s25u-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build_apk:
+    name: Build Signed S25U Release APK (arm64-v8a)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - name: Fetch source code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: false
+
+      - name: Set up the build
+        uses: ./.github/actions/setup-build
+        with:
+          cmake: "true"
+          downloads: save
+          handwriting: "true"
+          rust: android
+
+      - name: Prepare Release Signing Keystore
+        env:
+          RAW_KEY_B64: ${{ secrets.SIGN_KEY_BASE64 }}
+          SIGN_KEY_PWD: ${{ secrets.SIGN_KEY_PWD }}
+        run: |
+          if [ -z "$RAW_KEY_B64" ] || [ -z "$SIGN_KEY_PWD" ]; then
+            echo "::error::Missing SIGN_KEY_BASE64 or SIGN_KEY_PWD repository secrets!"
+            exit 1
+          fi
+          printf '%s' "$RAW_KEY_B64" | tr -d ' \t\r\n' | base64 -d > "$RUNNER_TEMP/raw.p12"
+          openssl pkcs12 -in "$RUNNER_TEMP/raw.p12" -passin env:SIGN_KEY_PWD -nodes -out "$RUNNER_TEMP/pair.pem"
+          openssl pkcs12 -export -in "$RUNNER_TEMP/pair.pem" -name zwkeyboard -out "$RUNNER_TEMP/release.p12" -passout env:SIGN_KEY_PWD
+          rm -f "$RUNNER_TEMP/raw.p12" "$RUNNER_TEMP/pair.pem"
+          echo "SIGN_KEY_FILE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
+          echo "SIGN_KEY_ALIAS=zwkeyboard" >> "$GITHUB_ENV"
+
+      - name: Build Signed Release APK
+        env:
+          SIGN_KEY_PWD: ${{ secrets.SIGN_KEY_PWD }}
+        run: |
+          ./gradlew --build-cache "-Dorg.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8 -XX:+UseG1GC -XX:G1PeriodicGCInterval=60000" :app:assembleRelease
+
+      - name: Verify Signed APK and Engine Libraries
+        id: apk
+        run: |
+          apk=$(ls app/build/outputs/apk/release/*.apk | head -n 1)
+          echo "Built APK: $apk"
+          if [[ "$apk" == *-unsigned.apk ]]; then
+            echo "::error::APK is unsigned ($apk)!"
+            exit 1
+          fi
+          unzip -q "$apk" 'lib/*' -d "$RUNNER_TEMP/apk"
+          tools/check-sealed.sh in "$RUNNER_TEMP"/apk/lib/*/libyoumo_engine_ffi.so
+          cp "$apk" "$RUNNER_TEMP/zwkeyboard-s25u-arm64.apk"
+          echo "path=$RUNNER_TEMP/zwkeyboard-s25u-arm64.apk" >> "$GITHUB_OUTPUT"
+          echo "name=$(basename "$apk")" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: zwkeyboard-s25u-apk
+          path: ${{ steps.apk.outputs.path }}
+          retention-days: 30
+
+      - name: Publish Rolling Release for Direct Phone Download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="s25u-latest"
+          title="中文拼音输入法 (S25U 定制版最新构建)"
+          notes="$(printf '提交版本: `%s`\n独立包名: `com.lornbin717.zwkeyboard` (可与原版幽默输入法并存)\n原始产物: `%s`\n\n### S25U 安装说明\n1. 直接点击下方 **`zwkeyboard-s25u-arm64.apk`** 下载安装（后续每次更新可直接覆盖安装，保留个人词库与设置）。\n2. 首次安装后打开「中文拼音输入法 → 资源包」，导入官方 `youmo-text-v5.youmopack` 文字包即可开始打字。' "${GITHUB_SHA::8}" "${{ steps.apk.outputs.name }}")"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${{ steps.apk.outputs.path }}#zwkeyboard-s25u-arm64.apk" --clobber
+            gh release edit "$tag" --title "$title" --notes "$notes"
+          else
+            gh release create "$tag" "${{ steps.apk.outputs.path }}#zwkeyboard-s25u-arm64.apk" --title "$title" --notes "$notes" --prerelease
+          fi

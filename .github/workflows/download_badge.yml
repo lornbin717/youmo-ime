@@ -7,11 +7,6 @@ name: Download Badge
 # endpoint badge.
 
 on:
-  schedule:
-    - cron: "41 */6 * * *"
-  release:
-    types:
-      - published
   workflow_dispatch:
 
 permissions:
